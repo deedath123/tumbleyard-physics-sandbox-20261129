@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleyard — build it, break it</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #1d2b3a; color: #f2ede3;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  header {
+    display: flex; align-items: baseline; gap: 14px;
+    padding: 10px 16px 6px;
+  }
+  header h1 { margin: 0; font-size: 26px; letter-spacing: 1px; color: #ffe27a; }
+  header h1 span { color: #f2ede3; font-size: 15px; letter-spacing: 0; font-weight: 600; }
+  #mode-label { margin-left: auto; font-weight: 700; color: #9fd6ff; }
+  #toolbar {
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    padding: 6px 16px; background: #24384c; border-top: 2px solid #31465c; border-bottom: 2px solid #31465c;
+  }
+  .tool, .action, .contract-btn, .showcase-btn {
+    font: 600 13px system-ui, sans-serif; color: #f2ede3;
+    background: #3a556e; border: 1px solid #57718c; border-radius: 7px;
+    padding: 7px 11px; cursor: pointer;
+  }
+  .tool:hover, .action:hover, .contract-btn:hover, .showcase-btn:hover { background: #4a6a86; }
+  .tool.active { background: #f5b81e; color: #241a00; border-color: #ffe27a; }
+  .action { background: #5b3a6e; border-color: #7a5290; }
+  .sep { width: 2px; height: 24px; background: #31465c; margin: 0 4px; }
+  #hud {
+    display: flex; gap: 18px; align-items: center; flex-wrap: wrap;
+    padding: 7px 16px; background: #1d2b3a; font-size: 14px;
+  }
+  #hud b { color: #ffe27a; }
+  #stars { color: #ffe27a; font-size: 17px; letter-spacing: 2px; }
+  #status { color: #b9c8d6; }
+  #contract-panel {
+    margin: 0 16px 8px; padding: 10px 14px; background: #2c2113;
+    border: 2px solid #f5b81e; border-radius: 10px;
+  }
+  #contract-panel h2 { margin: 0 0 4px; font-size: 16px; color: #ffe27a; }
+  #contract-panel p { margin: 2px 0; font-size: 13px; }
+  #contract-progress { font-weight: 700; color: #9fd6ff; }
+  #panels { display: flex; gap: 16px; padding: 0 16px 10px; flex-wrap: wrap; }
+  #panels section { background: #24384c; border-radius: 10px; padding: 8px 12px; }
+  #panels h3 { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: #9fd6ff; }
+  .contract-btn, .showcase-btn { display: block; margin: 4px 0; text-align: left; }
+  main { padding: 0 16px 16px; }
+  #yard {
+    display: block; width: 1280px; max-width: 100%; height: auto;
+    background: #7ec8f7; border: 3px solid #31465c; border-radius: 10px;
+    touch-action: none; cursor: crosshair;
+  }
+  footer { padding: 0 16px 14px; color: #b9c8d6; font-size: 13px; }
+  footer kbd { background: #3a556e; border-radius: 4px; padding: 1px 6px; color: #fff; }
+  /* screenshot mode: keep only header, toolbar, HUD and canvas in frame */
+  body.shot #panels, body.shot footer, body.shot #contract-panel { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>TUMBLEYARD <span>— build it, break it</span></h1>
+  <div id="mode-label">Free Play</div>
+</header>
+<div id="toolbar" role="toolbar" aria-label="Build tools"></div>
+<div id="hud">
+  <span>Score <b id="score">0</b></span>
+  <span>Stars <span id="stars">☆☆☆</span></span>
+  <span id="status">Drag to build · Grab to fling · Shift = snap to grid</span>
+  <button class="action" id="btn-play" type="button">Play / Pause</button>
+  <button class="action" id="btn-gravity" type="button">Gravity flip</button>
+  <button class="action" id="btn-wind" type="button">Wind gust</button>
+  <button class="action" id="btn-clear" type="button">Clear</button>
+  <button class="action" id="btn-sound" type="button">Sound: on</button>
+  <button class="action" id="btn-free" type="button">Free Play</button>
+</div>
+<div id="contract-panel" hidden>
+  <h2 id="contract-name"></h2>
+  <p id="contract-brief"></p>
+  <p id="contract-progress"></p>
+</div>
+<div id="panels">
+  <section>
+    <h3>Demolition contracts</h3>
+    <div id="contract-list"></div>
+  </section>
+  <section>
+    <h3>Showcase scenes</h3>
+    <div id="showcase"></div>
+  </section>
+</div>
+<main>
+  <canvas id="yard" width="1280" height="860"></canvas>
+</main>
+<footer>
+  Build with the toolbar, then break it: grab any part and fling it, drop a wrecking ball, or light a bomb.
+  Keys: <kbd>1</kbd>–<kbd>0</kbd> tools · <kbd>Space</kbd> pause · <kbd>F</kbd> gravity flip · <kbd>W</kbd> wind · <kbd>C</kbd> clear · hold <kbd>Shift</kbd> to snap to the grid.
+  Tumbleyard is an original game: its own physics engine, art and sounds, made for make.fun.
+</footer>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
